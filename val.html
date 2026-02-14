@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💖</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .hearts-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart, .balloon {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.3);
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .balloon {
+            animation: floatBalloon 12s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatBalloon {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(-20deg);
+                opacity: 0;
+            }
+        }
+
+        .main-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .question-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            transform: scale(0);
+            animation: popIn 0.6s ease-out forwards;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .cute-image {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            position: relative;
+            animation: bounce 2s infinite;
+        }
+
+        .cute-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff1744;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            min-height: 100px;
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            padding: 15px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.6);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border: none;
+            color: #666;
+            font-size: 1rem;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+            position: absolute;
+        }
+
+        .btn-no:hover {
+            transform: scale(0.95);
+        }
+
+        .celebration-section {
+            display: none;
+            min-height: 100vh;
+            padding: 20px 10px;
+        }
+
+        .celebration-page {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .celebration-page.active {
+            display: block;
+            animation: pageSlideIn 0.6s ease-out;
+        }
+
+        @keyframes pageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .btn-navigate {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            color: white;
+            font-size: 1rem;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .btn-navigate:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.6);
+        }
+
+        .celebration-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .celebration-header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .celebration-header p {
+            font-size: 1.2rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .love-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .love-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .love-card h3 {
+            color: #f5576c;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .love-card p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .confetti, .balloon-confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f5576c;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .firework {
+            position: fixed;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 1s ease-out forwards;
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .love-emoji {
+            font-size: 2rem;
+            display: inline-block;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .timeline {
+            position: relative;
+            padding: 15px 0;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #f5576c;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-item h5 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline-item p {
+            font-size: 0.95rem;
+        }
+
+        .love-reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .reason-item {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px 10px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .reason-item:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .reason-item i {
+            font-size: 2rem;
+            color: #f5576c;
+            margin-bottom: 10px;
+        }
+
+        .reason-item h5 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .reason-item p {
+            font-size: 0.85rem;
+        }
+
+        .nickname-text {
+            color: #ff1744;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .question-text {
+                font-size: 1.5rem;
+            }
+
+            .cute-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            .btn-yes {
+                font-size: 1rem;
+                padding: 12px 25px;
+            }
+
+            .btn-no {
+                font-size: 0.9rem;
+                padding: 10px 20px;
+            }
+
+            .celebration-header h1 {
+                font-size: 2rem;
+            }
+
+            .celebration-header p {
+                font-size: 1rem;
+            }
+
+            .love-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .love-card p {
+                font-size: 0.95rem;
+            }
+
+            .btn-navigate {
+                font-size: 0.9rem;
+                padding: 10px 20px;
+            }
+
+            .love-reasons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .reason-item i {
+                font-size: 1.5rem;
+            }
+
+            .reason-item h5 {
+                font-size: 0.9rem;
+            }
+
+            .reason-item p {
+                font-size: 0.75rem;
+            }
+
+            .love-emoji {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .question-card {
+                padding: 20px 15px;
+            }
+
+            .question-text {
+                font-size: 1.3rem;
+                margin-bottom: 20px;
+            }
+
+            .cute-image {
+                width: 80px;
+                height: 80px;
+            }
+
+            .btn-yes {
+                font-size: 0.9rem;
+                padding: 10px 20px;
+            }
+
+            .btn-no {
+                font-size: 0.8rem;
+                padding: 8px 15px;
+            }
+
+            .celebration-header h1 {
+                font-size: 1.6rem;
+            }
+
+            .celebration-header p {
+                font-size: 0.9rem;
+            }
+
+            .love-card {
+                padding: 20px 15px;
+            }
+
+            .love-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .love-card p {
+                font-size: 0.9rem;
+            }
+
+            .btn-navigate {
+                font-size: 0.85rem;
+                padding: 8px 15px;
+            }
+
+            .timeline-item h5 {
+                font-size: 1rem;
+            }
+
+            .timeline-item p {
+                font-size: 0.85rem;
+            }
+
+            .love-emoji {
+                font-size: 1.2rem;
+            }
+        }
+
+        .floating-balloon {
+            position: fixed;
+            font-size: 40px;
+            animation: balloon-rise 8s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes balloon-rise {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px) rotate(10deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts and Balloons Background -->
+    <div class="hearts-background" id="heartsBackground"></div>
+
+    <div class="main-content">
+        <!-- Question Section -->
+        <section class="question-section" id="questionSection">
+            <div class="question-card">
+                <div class="cute-image">
+                    <div style="font-size: 80px;">😍</div>
+                </div>
+                <h2 class="question-text">Will You Be My Valentine? 💕</h2>
+                <div class="button-container" id="buttonContainer">
+                    <button class="btn-yes" id="yesBtn">Yes! 💖</button>
+                    <button class="btn-no" id="noBtn">No</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Celebration Section with Multiple Pages -->
+        <section class="celebration-section" id="celebrationSection">
+            <!-- Page 1: Initial Celebration -->
+            <div class="celebration-page active" id="page1">
+                <div class="celebration-header">
+                    <h1>🎉 Yaaaaaaaaaaaaay! 🎉</h1>
+                    <p>You just made me the happiest person! 💖</p>
+                </div>
+                <div class="container">
+                    <div class="love-card" style="animation: fadeInUp 0.6s ease-out;">
+                        <h3>💌 Meri Choti Bachi 💌</h3>
+                        <p>
+                            From the moment you said yes, my heart started doing cartwheels! 
+                            <span class="nickname-text">My Love</span>, you light up my world like nobody else. 
+                            Every moment with you, <span class="nickname-text">Meri Manoon</span>, is a treasure I cherish. 
+                            You're not just my Valentine, you're my everything! ✨
+                        </p>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button class="btn-navigate" onclick="goToPage(2)">
+                            Next: Why I Love You 💝 <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 2: Why I Love You -->
+            <div class="celebration-page" id="page2">
+                <div class="celebration-header">
+                    <h1>💝 Why I Love You</h1>
+                    <p>Let me count the ways, <span class="nickname-text">Madam G</span>... 💕</p>
+                </div>
+                <div class="container">
+                    <div class="love-card" style="animation: fadeInUp 0.6s ease-out;">
+                        <div class="love-reasons">
+                            <div class="reason-item">
+                                <i class="fas fa-smile-beam"></i>
+                                <h5>Your Smile</h5>
+                                <p>It brightens my darkest days</p>
+                            </div>
+                            <div class="reason-item">
+                                <i class="fas fa-heart"></i>
+                                <h5>Your Kindness</h5>
+                                <p>You have the most beautiful soul</p>
+                            </div>
+                            <div class="reason-item">
+                                <i class="fas fa-laugh"></i>
+                                <h5>Your Laugh</h5>
+                                <p>The most beautiful sound ever</p>
+                            </div>
+                            <div class="reason-item">
+                                <i class="fas fa-hands-helping"></i>
+                                <h5>Your Support</h5>
+                                <p>Always there for me</p>
+                            </div>
+                            <div class="reason-item">
+                                <i class="fas fa-star"></i>
+                                <h5>Your Eyes</h5>
+                                <p>They tell beautiful stories</p>
+                            </div>
+                            <div class="reason-item">
+                                <i class="fas fa-moon"></i>
+                                <h5>Your Presence</h5>
+                                <p>Makes everything better</p>
+                            </div>
+                            <div class="reason-item">
+                                <i class="fas fa-dove"></i>
+                                <h5>Your Care</h5>
+                                <p>So gentle and pure</p>
+                            </div>
+                            <div class="reason-item">
+                                <i class="fas fa-infinity"></i>
+                                <h5>Everything</h5>
+                                <p>I'll love you forever!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button class="btn-navigate" onclick="goToPage(1)">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button class="btn-navigate" onclick="goToPage(3)">
+                            Next: Our Story 📖 <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 3: Our Love Story -->
+            <div class="celebration-page" id="page3">
+                <div class="celebration-header">
+                    <h1>📖 Our Love Story</h1>
+                    <p>A journey of love with <span class="nickname-text">Forever Jan</span> 💑</p>
+                </div>
+                <div class="container">
+                    <div class="love-card" style="animation: fadeInUp 0.6s ease-out;">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h5><i class="fas fa-heart"></i> The First Moment</h5>
+                                <p>When I first saw you, I knew you were special. My heart skipped a beat, and I thought, "She's the one!"</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h5><i class="fas fa-comments"></i> Getting to Know You</h5>
+                                <p>Every conversation made me fall deeper. You're not just beautiful, you're incredible inside and out, <span class="nickname-text">Mera Bachaw</span>!</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h5><i class="fas fa-sun"></i> Every Day Together</h5>
+                                <p>Each moment with you is a treasure. You make ordinary days extraordinary! Life is so much brighter with you.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h5><i class="fas fa-ring"></i> Our Future</h5>
+                                <p>I dream of a lifetime with you, <span class="nickname-text">Meri Choti Bachi</span>. Every tomorrow is better because you're in it!</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h5><i class="fas fa-infinity"></i> Forever & Always</h5>
+                                <p>This is just the beginning of our beautiful journey together. I can't wait for all our adventures, <span class="nickname-text">My Love</span>!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button class="btn-navigate" onclick="goToPage(2)">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button class="btn-navigate" onclick="goToPage(4)">
+                            Next: My Promise 🤝 <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 4: Promise Section -->
+            <div class="celebration-page" id="page4">
+                <div class="celebration-header">
+                    <h1>🤝 My Valentine's Promise</h1>
+                    <p>From my heart to yours, <span class="nickname-text">Madam G</span> 💗</p>
+                </div>
+                <div class="container">
+                    <div class="love-card" style="animation: fadeInUp 0.6s ease-out;">
+                        <p style="font-size: 1.1rem; text-align: center; line-height: 2.2;">
+                            <span class="love-emoji">💖</span> I promise to always make you smile, <span class="nickname-text">Meri Manoon</span> <span class="love-emoji">💖</span><br>
+                            <span class="love-emoji">🌟</span> I promise to cherish every moment with you <span class="love-emoji">🌟</span><br>
+                            <span class="love-emoji">🎈</span> I promise to support your dreams and be your biggest fan <span class="love-emoji">🎈</span><br>
+                            <span class="love-emoji">🌹</span> I promise to love you more each day, <span class="nickname-text">Mera Bachaw</span> <span class="love-emoji">🌹</span><br>
+                            <span class="love-emoji">💝</span> I promise to be there through thick and thin <span class="love-emoji">💝</span><br>
+                            <span class="love-emoji">✨</span> I promise to make you feel special every single day <span class="love-emoji">✨</span><br>
+                            <span class="love-emoji">💕</span> I promise to be your <span class="nickname-text">Forever Jan</span> forever <span class="love-emoji">💕</span>
+                        </p>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button class="btn-navigate" onclick="goToPage(3)">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button class="btn-navigate" onclick="goToPage(5)">
+                            Next: Special Message! 💌 <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 5: Special Nicknames Page -->
+            <div class="celebration-page" id="page5">
+                <div class="celebration-header">
+                    <h1>💕 What You Mean To Me 💕</h1>
+                    <p>All the names I call you with love 💖</p>
+                </div>
+                <div class="container">
+                    <div class="love-card" style="animation: fadeInUp 0.6s ease-out;">
+                        <div class="love-reasons">
+                            <div class="reason-item">
+                                <i class="fas fa-baby"></i>
+                                <h5>Meri Choti Bachi</h5>
+                                <p>My little princess 👑</p>
+                            </div>
+                            <div class="reason-item">
+                                <i class="fas fa-heart-pulse"></i>
+                                <h5>My Love</h5>
+                                <p>The beat of my heart 💓</p>
+                            </div>
+                            <div class="reason-item">
+                                <i class="fas fa-gem"></i>
+                                <h5>Meri Manoon</h5>
+                                <p>My precious treasure 💎</p>
+                            </div>
+                            <div class="reason-item">
+                                <i class="fas fa-crown"></i>
+                                <h5>Madam G</h5>
+                                <p>My queen always 👸</p>
+                            </div>
+                            <div class="reason-item">
+                                <i class="fas fa-infinity"></i>
+                                <h5>Forever Jan</h5>
+                                <p>My eternal love 💫</p>
+                            </div>
+                            <div class="reason-item">
+                                <i class="fas fa-shield-heart"></i>
+                                <h5>Mera Bachaw</h5>
+                                <p>The one I protect 🛡️</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <p style="font-size: 1.2rem; color: #f5576c; font-weight: bold;">
+                                Each name holds a special place in my heart, just like you! 💖
+                            </p>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button class="btn-navigate" onclick="goToPage(4)">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button class="btn-navigate" onclick="goToPage(6)">
+                            Next: Grand Finale! 🎁 <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 6: Final Message -->
+            <div class="celebration-page" id="page6">
+                <div class="celebration-header">
+                    <h1>💝 The Grand Finale 💝</h1>
+                </div>
+                <div class="container">
+                    <div class="love-card text-center" style="animation: fadeInUp 0.6s ease-out; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                        <h2 style="color: white; font-size: 2rem; margin-bottom: 20px;">Happy Valentine's Day! 💝</h2>
+                        <p style="font-size: 1.2rem; color: white; line-height: 1.8;">
+                            <span class="nickname-text" style="color: #fff; font-size: 1.3rem;">Meri Choti Bachi</span>, 
+                            you're not just my Valentine, you're my everything! 
+                            Thank you for saying yes and making this the best day ever!<br><br>
+                            <span class="nickname-text" style="color: #fff;">My Love</span>, you complete me in every way. 
+                            With you by my side, every day feels like a celebration! 🎉
+                        </p>
+                        <div style="margin-top: 30px; font-size: 3rem;">
+                            🎈 💑 💖 😍 💕 🎉 ✨ 🎊 🌹
+                        </div>
+                        <div style="margin-top: 30px;">
+                            <p style="font-size: 1.8rem; color: white; font-weight: bold;">
+                                I Love You So Much! 💖💖💖
+                            </p>
+                            <p style="font-size: 1.3rem; color: white; margin-top: 15px;">
+                                - Your <span class="nickname-text" style="color: #fff;">Forever Jan</span> 💕
+                            </p>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button class="btn-navigate" onclick="goToPage(5)">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button class="btn-navigate" onclick="goToPage(1)" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">
+                            <i class="fas fa-redo"></i> Start Over
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Create floating hearts and balloons background
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsBackground');
+            const heartSymbols = ['💖', '💕', '💗', '💓', '💝', '💘', '❤️', '🌹'];
+            const balloonSymbols = ['🎈', '🎊', '🎉', '🎁', '✨', '💫', '⭐', '🌟'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 10 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+
+            for (let i = 0; i < 15; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.innerHTML = balloonSymbols[Math.floor(Math.random() * balloonSymbols.length)];
+                balloon.style.left = Math.random() * 100 + '%';
+                balloon.style.animationDelay = Math.random() * 12 + 's';
+                balloon.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                heartsContainer.appendChild(balloon);
+            }
+        }
+
+        // Moving No button
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const buttonContainer = document.getElementById('buttonContainer');
+        let noBtnSize = 1;
+
+        noBtn.addEventListener('mouseover', function() {
+            const containerRect = buttonContainer.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = containerRect.height - btnRect.height;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Shrink the No button
+            noBtnSize -= 0.1;
+            if (noBtnSize < 0.4) noBtnSize = 0.4;
+            noBtn.style.fontSize = noBtnSize + 'rem';
+            
+            // Grow the Yes button
+            const currentYesSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentYesSize + 2) + 'px';
+        });
+
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const messages = [
+                "Are you sure, Meri Choti Bachi? 🥺",
+                "Please, My Love? 💕",
+                "Think about it, Madam G! 💖",
+                "Don't break my heart, Meri Manoon! 💔",
+                "Just one chance, Forever Jan? 🙏",
+                "Pretty please, Mera Bachaw? 🥹"
+            ];
+            
+            alert(messages[Math.floor(Math.random() * messages.length)]);
+        });
+
+        // Yes button celebration
+        yesBtn.addEventListener('click', function() {
+            document.getElementById('questionSection').style.display = 'none';
+            document.getElementById('celebrationSection').style.display = 'block';
+            
+            // Show first page
+            goToPage(1);
+            
+            // Create confetti and balloons
+            createConfetti();
+            createBalloonConfetti();
+            
+            // Create fireworks
+            setInterval(createFirework, 400);
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Page navigation function
+        function goToPage(pageNumber) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.celebration-page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const selectedPage = document.getElementById('page' + pageNumber);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+            
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Create extra confetti on page transition
+            if (pageNumber > 1) {
+                createConfetti();
+                createBalloonConfetti();
+            }
+        }
+
+        // Confetti function
+        function createConfetti() {
+            const colors = ['#ff1744', '#f50057', '#d500f9', '#651fff', '#2979ff', '#00b0ff', '#00e5ff'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 30);
+            }
+        }
+
+        // Balloon confetti function
+        function createBalloonConfetti() {
+            const balloons = ['🎈', '🎊', '🎉', '🎁'];
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'floating-balloon';
+                    balloon.innerHTML = balloons[Math.floor(Math.random() * balloons.length)];
+                    balloon.style.left = Math.random() * 100 + '%';
+                    balloon.style.animationDelay = Math.random() * 3 + 's';
+                    balloon.style.animationDuration = (Math.random() * 5 + 6) + 's';
+                    document.body.appendChild(balloon);
+                    
+                    setTimeout(() => balloon.remove(), 10000);
+                }, i * 200);
+            }
+        }
+
+        // Firework function
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = Math.random() * window.innerWidth + 'px';
+            firework.style.top = Math.random() * window.innerHeight + 'px';
+            
+            const colors = ['#ff1744', '#f50057', '#d500f9', '#651fff', '#2979ff', '#00b0ff', '#00e5ff', '#ffd700'];
+            
+            for (let i = 0; i < 30; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                const angle = (i / 30) * Math.PI * 2;
+                const velocity = 100 + Math.random() * 100;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                sparkle.style.setProperty('--tx', tx + 'px');
+                sparkle.style.setProperty('--ty', ty + 'px');
+                
+                firework.appendChild(sparkle);
+            }
+            
+            document.body.appendChild(firework);
+            setTimeout(() => firework.remove(), 1000);
+        }
+
+        // Add fadeInUp animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        createHearts();
+    </script>
+</body>
+</html>
